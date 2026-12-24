@@ -1,0 +1,11 @@
+.idea/
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.env
+simple-rpc.toml
+*.zip

@@ -1,0 +1,29 @@
+# Copy to simple-rpc.toml, or point RPC_CONFIG at this file.
+#
+# Every field of simple_rpc.settings.Settings can be set here, and every field
+# can also be set as an RPC_ prefixed environment variable — the environment
+# wins wherever both name the same one. Structure is easier to read here;
+# secrets are easier to keep out of version control there.
+
+# port = 8765
+# bind_host = "127.0.0.1"
+# max_size = 1048576       # max incoming WebSocket message size in bytes
+# auth_token = ""          # required for non-loopback bind; prefer RPC_AUTH_TOKEN in .env
+# log_level = "INFO"
+# headless = false
+# connect_timeout = 30.0   # how long a request waits for a free tab
+# fetch_timeout = 30.0     # how long one in-page fetch or JS call may take
+
+# One target per URL. Each gets its own browser context, so its cookie jar is
+# isolated from the other targets; the tabs of one target share it. Requests
+# are routed to a target by the hostname of the URL the spider asks for.
+[[targets]]
+url = "https://example.com"
+# tab_count = 1            # tabs to open on that URL
+# concurrency = 1          # requests that may run at once; the rest queue
+# use_proxy = false        # dial RPC_PROXY, which is then required
+# encoding = "utf-8"       # response body charset; a request may override it
+
+# [[targets]]
+# url = "https://another.example.com/search?q=whatever"
+# use_proxy = true

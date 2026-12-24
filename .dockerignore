@@ -1,0 +1,10 @@
+.git
+.idea
+.venv
+.env
+.ruff_cache
+*.zip
+*.egg-info
+__pycache__
+**/__pycache__
+*.pyc
